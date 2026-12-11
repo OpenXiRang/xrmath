@@ -1,15 +1,5 @@
 package Jep106Tb;
 
-import HwcoreCfg::*;
-
-// 期望值取真实芯片公布的数，出处钉了提交：
-//   mvendorid：Linux arch/riscv/include/asm/vendorid_list.h（91f815b7）
-//   JTAG IDCODE：OpenOCD tcl/board/sifive/hifive1-rev-b.cfg 的 FE310（29826e7f）、
-//                tcl/target/stm32f4x.cfg 的两种调试口（a2c6d152）
-//   SMCCC SOC_ID：公布的整字找不到，照 Linux drivers/firmware/smccc/soc_id.c 的三个掩码拼（70492cfc）
-// 五家厂商的续码个数有 0、2、6、9、11 五种，字段错位一位至少有一行对不上；
-// 续码 17 那一行是 IDCODE 只留模 16 的那条规矩
-
 import Jep106::*;
 
 (* synthesize *)

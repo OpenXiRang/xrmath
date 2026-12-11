@@ -1,11 +1,5 @@
 package Gf2Tb;
 
-import HwcoreCfg::*;
-
-// RevEng 目录（https://reveng.sourceforge.io/crc-catalogue/）的校验值：每个模型对
-// ASCII "123456789" 算出的 CRC。七个模型覆盖了三种宽度之外的全部组合——反射与否、
-// 初值为零与全一、终值异或与否——漏掉任何一个参数，至少有一个模型对不上。
-
 import Vector::*;
 import Gf2::*;
 

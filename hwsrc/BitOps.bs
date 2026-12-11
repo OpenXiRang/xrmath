@@ -1,0 +1,27 @@
+package BitOps(binToGray, grayToBin, popcount, bitRev, isOneHot) where
+
+import Vector
+
+binToGray :: Bit n -> Bit n
+binToGray b = b ^ (b >> 1)
+
+grayToBin :: (Add 1 k n) => Bit n -> Bit n
+grayToBin g =
+  let bitAt :: Integer -> Bit 1
+      bitAt idx = reduceXor (g >> idx)
+  in pack (map bitAt ((genWith id) :: Vector n Integer))
+
+popcount :: (Add 1 k n) => Bit n -> Bit (TLog (TAdd n 1))
+popcount x =
+  let bitTerm :: Integer -> Bit (TLog (TAdd n 1))
+      bitTerm idx = if x[idx:idx] == 1 then 1 else 0
+  in foldr (+) 0 (map bitTerm ((genWith id) :: Vector n Integer))
+
+bitRev :: (Add 1 k n) => Bit n -> Bit n
+bitRev x =
+  let pick :: Integer -> Bit 1
+      pick idx = x[valueOf n - 1 - idx : valueOf n - 1 - idx]
+  in pack (map pick ((genWith id) :: Vector n Integer))
+
+isOneHot :: Bit n -> Bool
+isOneHot x = (x /= 0) && ((x & (x - 1)) == 0)

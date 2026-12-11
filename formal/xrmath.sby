@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkXrmathFormalTop.v
+read -formal -sv xrmath_props.sv
+prep -top xrmath_props
+
+[files]
+build/mkXrmathFormalTop.v
+xrmath_props.sv
