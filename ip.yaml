@@ -2,14 +2,16 @@ name: xrmath
 version: 0.1.0
 spec: '2.0'
 kind: library
+layer: L2
 lang:
 - bh
 - bsv
-deps:
-  xrabi: ^0.1
 identity:
   slug: xrmath-openxirang-bh
   display_name: OpenXiRang L2 Pure Math, Coding, and Match Primitives
-  summary: Pure combinational GF(2)/CRC, Hsiao SECDED ECC, SDM, CAM, JEP106, and Gray/popcount bit primitives.
+  summary: Pure combinational GF(2)/CRC, Hsiao SECDED ECC, SDM, CAM, JEP106, and Gray/popcount
+    bit primitives.
   category: infrastructure
   maturity: formal
+deps:
+  xrabi: ^0.1
