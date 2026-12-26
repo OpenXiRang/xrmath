@@ -16,7 +16,7 @@
 
 ### Modules
 
-- `Gf2`, `Ecc`, `Sdm`, `Match`, `Cam`, `Jep106`, `BitOps`.
+- `Gf2`, `Ecc`, `AesRound`, `Sdm`, `Match`, `Cam`, `Jep106`, `BitOps`.
 
 ### Usage
 
